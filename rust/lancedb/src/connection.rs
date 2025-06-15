@@ -9,6 +9,7 @@ use std::sync::Arc;
 use arrow_array::RecordBatchReader;
 use arrow_schema::{Field, SchemaRef};
 use lance::dataset::ReadParams;
+use lance::io::ObjectStoreRegistry;
 use object_store::aws::AwsCredential;
 
 use crate::arrow::{IntoArrow, IntoArrowStream, SendableRecordBatchStream};
@@ -633,6 +634,7 @@ pub struct ConnectRequest {
 pub struct ConnectBuilder {
     request: ConnectRequest,
     embedding_registry: Option<Arc<dyn EmbeddingRegistry>>,
+    object_store_registry: Arc<ObjectStoreRegistry>,
 }
 
 impl ConnectBuilder {
@@ -647,6 +649,7 @@ impl ConnectBuilder {
                 options: HashMap::new(),
             },
             embedding_registry: None,
+            object_store_registry: Arc::new(ObjectStoreRegistry::default()),
         }
     }
 
@@ -779,6 +782,11 @@ impl ConnectBuilder {
         self
     }
 
+    pub fn object_store_registry(mut self, registry: Arc<ObjectStoreRegistry>) -> Self {
+        self.object_store_registry = registry;
+        self
+    }
+
     /// The interval at which to check for updates from other processes. This
     /// only affects LanceDB OSS.
     ///
@@ -846,7 +854,10 @@ impl ConnectBuilder {
         if self.request.uri.starts_with("db") {
             self.execute_remote()
         } else {
-            let internal = Arc::new(ListingDatabase::connect_with_options(&self.request).await?);
+            let internal = Arc::new(
+                ListingDatabase::connect_with_options(&self.request, &self.object_store_registry)
+                    .await?,
+            );
             Ok(Connection {
                 internal,
                 uri: self.request.uri,

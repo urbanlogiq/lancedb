@@ -249,7 +249,10 @@ impl ListingDatabase {
     ///
     /// See [`ListingDatabaseOptions`] for options that can be set on the connection (via
     /// `storage_options`).
-    pub async fn connect_with_options(request: &ConnectRequest) -> Result<Self> {
+    pub async fn connect_with_options(
+        request: &ConnectRequest,
+        object_store_registry: &Arc<ObjectStoreRegistry>,
+    ) -> Result<Self> {
         let uri = &request.uri;
         let parse_res = url::Url::parse(uri);
 
@@ -313,13 +316,16 @@ impl ListingDatabase {
 
                 let plain_uri = url.to_string();
 
-                let registry = Arc::new(ObjectStoreRegistry::default());
                 let os_params = ObjectStoreParams {
                     storage_options: Some(options.storage_options.clone()),
                     ..Default::default()
                 };
-                let (object_store, base_path) =
-                    ObjectStore::from_uri_and_params(registry, &plain_uri, &os_params).await?;
+                let (object_store, base_path) = ObjectStore::from_uri_and_params(
+                    object_store_registry.clone(),
+                    &plain_uri,
+                    &os_params,
+                )
+                .await?;
                 if object_store.is_local() {
                     Self::try_create_dir(&plain_uri).context(CreateDirSnafu { path: plain_uri })?;
                 }

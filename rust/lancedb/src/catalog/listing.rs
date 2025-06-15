@@ -224,7 +224,8 @@ impl Catalog for ListingCatalog {
             .serialize_into_map(&mut connect_request.options);
 
         Ok(Arc::new(
-            ListingDatabase::connect_with_options(&connect_request).await?,
+            ListingDatabase::connect_with_options(&connect_request, &Arc::new(Default::default()))
+                .await?,
         ))
     }
 
@@ -251,7 +252,11 @@ impl Catalog for ListingCatalog {
             .serialize_into_map(&mut connect_request.options);
 
         Ok(Arc::new(
-            ListingDatabase::connect_with_options(&connect_request).await?,
+            ListingDatabase::connect_with_options(
+                &connect_request,
+                &Arc::new(ObjectStoreRegistry::default()),
+            )
+            .await?,
         ))
     }
 
