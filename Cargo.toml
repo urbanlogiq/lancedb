@@ -23,7 +23,7 @@ lance-io = { "version" = "=0.39.0", default-features = false }
 lance-index = "=0.39.0"
 lance-linalg = "=0.39.0"
 lance-namespace = "=0.39.0"
-lance-namespace-impls = { "version" = "=0.39.0", "features" = ["dir-aws", "dir-gcp", "dir-azure", "dir-oss", "rest"] }
+lance-namespace-impls = { "version" = "=0.39.0", "features" = ["dir-oss", "rest"] }
 lance-table = "=0.39.0"
 lance-testing = "=0.39.0"
 lance-datafusion = "=0.39.0"
@@ -63,3 +63,21 @@ regex = "1.10"
 lazy_static = "1"
 semver = "1.0.25"
 chrono = "0.4"
+
+
+[patch.crates-io]
+lance = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-io = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-core = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-datagen = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-file = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-index = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-linalg = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-namespace = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-namespace-impls = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-table = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-testing = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-datafusion = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-encoding = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+lance-arrow = { git = "https://github.com/urbanlogiq/lance", branch = "v0.39.0-ul" }
+
