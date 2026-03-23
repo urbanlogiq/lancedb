@@ -1,7 +1,7 @@
 [workspace]
-members = ["rust/lancedb", "nodejs", "python"]
-# Python package needs to be built by maturin.
-exclude = ["python"]
+members = ["rust/lancedb"]
+# Python and Node packages are not built as part of the Rust workspace.
+exclude = ["python", "nodejs"]
 resolver = "2"
 
 [workspace.package]
@@ -64,6 +64,25 @@ regex = "1.10"
 lazy_static = "1"
 semver = "1.0.25"
 chrono = "0.4"
+
+[patch.crates-io]
+lance = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-io = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-core = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-datagen = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-file = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-index = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-linalg = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-namespace = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-namespace-impls = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-table = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-testing = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-datafusion = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-encoding = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+lance-arrow = { git = "https://github.com/urbanlogiq/lance", branch = "v2.0.0-ul" }
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("aws", "bedrock", "dynamodb", "s3-test"))'] }
 
 [profile.ci]
 debug = "line-tables-only"
