@@ -28,7 +28,6 @@ lance-testing = { "version" = "=9.0.0-beta.21", "branch" = "v9.0.0-beta.21-ul", 
 lance-datafusion = { "version" = "=9.0.0-beta.21", "branch" = "v9.0.0-beta.21-ul", "git" = "https://github.com/urbanlogiq/lance.git" }
 lance-encoding = { "version" = "=9.0.0-beta.21", "branch" = "v9.0.0-beta.21-ul", "git" = "https://github.com/urbanlogiq/lance.git" }
 lance-arrow = { "version" = "=9.0.0-beta.21", "branch" = "v9.0.0-beta.21-ul", "git" = "https://github.com/urbanlogiq/lance.git" }
-ahash = "0.8"
 # Note that this one does not include pyarrow
 arrow = { version = "58.3.0", optional = false }
 arrow-array = "58.3.0"

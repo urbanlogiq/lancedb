@@ -4554,7 +4554,6 @@ dependencies = [
 name = "lancedb"
 version = "0.32.0-beta.1"
 dependencies = [
- "ahash",
  "anyhow",
  "arrow",
  "arrow-array",
